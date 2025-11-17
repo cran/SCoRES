@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Zhuoran (Angela) Yu" />
+
+<meta name="date" content="2025-11-12" />
+
+<title>Functional_Data_Example</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Functional_Data_Example</h1>
+<h4 class="author">Zhuoran (Angela) Yu</h4>
+<h4 class="date">2025-11-12</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview" id="toc-overview"><span class="toc-section-number">1</span> Overview</a></li>
+<li><a href="#correlation-and-multiplicity-adjusted-cma-confidence-bands" id="toc-correlation-and-multiplicity-adjusted-cma-confidence-bands"><span class="toc-section-number">2</span> Correlation and Multiplicity
+Adjusted (CMA) Confidence Bands</a></li>
+<li><a href="#multiplier-t-bootstrap-confidence-bands" id="toc-multiplier-t-bootstrap-confidence-bands"><span class="toc-section-number">3</span> Multiplier-t Bootstrap Confidence
+Bands</a></li>
+<li><a href="#an-extended-example" id="toc-an-extended-example"><span class="toc-section-number">4</span> An Extended Example</a></li>
+</ul>
+</div>
+
+<p>Due to runtime constraints, some code chunks in this vignette are not
+executed during the build process. Users may run these examples locally
+or refer to the package website for the full outputs.</p>
+<div id="overview" class="section level2" number="1">
+<h2><span class="header-section-number">1</span> Overview</h2>
+<p>The example here is to use pupil functional data to construct the
+simultaneous outer and inner confidence regions (SCRs) from simultaneous
+confidence bands (SCBs) using Function-on-Scalar Regression (FoSR).</p>
+<p>The pupil dataset contains repeated measures of percent change over
+time for multiple subjects under two user categories (use: 1 and no use:
+0). It contains both user and non-user groups, multiple time points, and
+several covariates, including age, gender, BMI, and alcohol
+consumption.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(SCoRES)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(mgcv)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">data</span>(pupil)</span></code></pre></div>
+<p>Before calculating the SCBs, we first process pupil data by fitting a
+mean GAM model, extracting residuals and performing FPCA using
+<code>SCoRES::prepare_pupil_fpca()</code>, the function will return an
+enhanced dataset that includes the FPCA-derived basis scores (Phi1,
+Phi2, Phi3, Phi4) for Function-on-Scalar Regression (FoSR) analysis.</p>
+<p>Following the FPCA-based data augmentation, we fit a FoSR model using
+<code>mgcv::bam()</code>, which allows efficient estimation of
+Generalized Additive Mixed Models (GAMMs). The model formula is designed
+to capture both population-level smooth trends and subject-specific
+functional variation.</p>
+<p>The response here is percent_change. Time variable t is seconds, and
+the covariate is use, which is a binary indicator (1:use, 0:no use).</p>
+<p>The function-on-scalar regression model is</p>
+<p><span class="math display">\[
+\text{percent_change}_i(t) = \beta_0(t) + \beta_1(t) \text{use}_i +
+b_i(t) + \epsilon_i(t),
+\]</span></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>pupil_fpca <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">prepare_pupil_fpca</span>(pupil)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>fosr_mod <span class="ot">&lt;-</span> mgcv<span class="sc">::</span><span class="fu">bam</span>(percent_change <span class="sc">~</span> <span class="fu">s</span>(seconds, <span class="at">k=</span><span class="dv">30</span>, <span class="at">bs=</span><span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>            <span class="fu">s</span>(seconds, <span class="at">by =</span> use, <span class="at">k=</span><span class="dv">30</span>, <span class="at">bs =</span> <span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi1, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi2, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi3, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi4, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>            <span class="at">method =</span> <span class="st">&quot;fREML&quot;</span>, <span class="at">data =</span> pupil_fpca, <span class="at">discrete =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>After obtaining the FoSR object <code>fosr_mod</code>, the
+simultaneous confidence bands (SCBs) can be constructed through
+<code>SCoRES::SCB_functional_outcome</code> using pre-specified methods.
+The SCoRES package provides two options for calculating simultaneous
+confidence bands (SCBs), specified via the method argument:
+<code>cma</code>: Correlation and Multiplicity Adjusted (CMA) confidence
+bands via parametric approach from <span class="citation">Crainiceanu et
+al. (2024)</span>. <code>multiplier</code>: Dense confidence bands via
+Multiplier-t Bootstrap method from <span class="citation">Telschow &amp;
+Schwartzman (2022)</span>. Use <code>subset</code> to specify the names
+of grouping variables to analyze. The input data should have numerical
+binary 0/1 values for all scalar group variables. Here, we analyze the
+user group by specifying <code>subset = c(&quot;use = 1&quot;)</code>. Use
+<code>fitted</code> to specify the object for SCB estimation. If
+<code>fitted = TRUE</code>, <code>SCoRES::SCB_functional_outcome</code>
+will construct the SCB for the fitted mean outcome function. If
+<code>fitted = FALSE</code>, <code>SCoRES::SCB_functional_outcome</code>
+will construct the SCB for the fitted parameter function. For
+<code>cma</code> option, users are required to provide a functional
+regression object through argument <code>object</code>. For
+<code>multiplier</code> option, users also need to provide input for
+<code>object</code>. If <code>object = NULL</code>, the function will
+only output the SCB for an overall mean outcome function regardless of
+the group specified.</p>
+<p>Here, we estimate SCBs using both options separately for the mean
+outcome Y(t) of user’s group: <span class="math display">\[
+E[\text{percent_change}(t) | \text{use} = 1] = \beta_0(t) + \beta_1(t),
+\]</span></p>
+<p>In the multiplier bootstrap procedure, <code>SCoRES</code> supports
+three types of multiplier distributions, which is specified by
+<code>weights</code>:</p>
+<ul>
+<li><code>&quot;rademacher&quot;</code>: <span class="math inline">\(g_i \in \{-1,
++1\}\)</span> with equal probability</li>
+<li><code>&quot;gaussian&quot;</code>: <span class="math inline">\(g_i \sim
+\mathcal{N}(0, 1)\)</span></li>
+<li><code>&quot;mammen&quot;</code>: A two-point distribution with mean zero and
+variance one (see Mammen, 1993)</li>
+</ul>
+<p>Default is <code>rademacher</code>.</p>
+<p>Two options are available for estimating the standard error <span class="math inline">\(\hat{\epsilon}_N^*(s_j)\)</span>, which is
+specified by <code>method_SD</code>:</p>
+<ul>
+<li><p>“regular” (empirical standard error based on residuals):</p></li>
+<li><p>“t” (bootstrap second moment-based estimator):</p></li>
+</ul>
+<p>Default is <code>t</code>.</p>
+<p>For mathematical details, see vignette Methods.</p>
+</div>
+<div id="correlation-and-multiplicity-adjusted-cma-confidence-bands" class="section level2" number="2">
+<h2><span class="header-section-number">2</span> Correlation and
+Multiplicity Adjusted (CMA) Confidence Bands</h2>
+<div id="scb-for-mean-outcome-function" class="section level3" number="2.1">
+<h3><span class="header-section-number">2.1</span> SCB for Mean Outcome
+Function</h3>
+<p>The code below visualizes the simultaneous outer and inner regions
+derived from SCB results using the <code>SCoRES::plot_cs()</code>
+function. The <code>results</code> object is first converted to a tibble
+for easier manipulation.</p>
+<p>The <code>levels = c(-18, -20, -22, -24)</code> argument specifies a
+set of thresholds, and <code>SCoRES::plot_cs()</code> function estimates
+multiple inverse upper excursion sets corresponding to these thresholds,
+and plots the estimated inverse regions, the inner confidence regions,
+and the outer confidence regions.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># CMA approach</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>results_pupil_cma <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod, </span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;cma&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>), </span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>results_pupil_cma <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_cma)</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_cma,</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">18</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">22</span>, <span class="sc">-</span><span class="dv">24</span>), </span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_cma<span class="sc">$</span>domain, </span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_cma<span class="sc">$</span>mu_hat, </span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>, </span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+<p>The plot demonstrates how to use SCBs to find regions of time where
+the estimated mean is greater than or equal to the four levels -18, -20,
+-22 and -24 for pupil data. The gray shaded area is the 95% SCB, the
+solid black line is the estimated mean. The red horizontal line shows
+the inner confidence regions (where the lower SCB is greater than the
+corresponding level) that are contained in the estimated inverse region
+represented by the union of the yellow and red horizontal line (where
+the estimated mean is greater than the corresponding levels); the outer
+confidence regions are the union of the blue, yellow and red line (where
+the upper SCB is greater than the corresponding levels) and contain both
+the estimated inverse regions and the inner confidence regions.</p>
+</div>
+<div id="scb-for-coefficient-function" class="section level3" number="2.2">
+<h3><span class="header-section-number">2.2</span> SCB for Coefficient
+Function</h3>
+<p>The next plot shows the SCB for the coefficient function for the use
+group, and the corresponding SCRs based on specified levels.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co">#CMA approach for parameter function</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>results_pupil_cma_para <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod, </span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;cma&quot;</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">FALSE</span>, </span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>), </span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>results_pupil_cma_para <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_cma_para)</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_cma_para,</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="dv">5</span>, <span class="fl">5.5</span>, <span class="dv">6</span>), </span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_cma_para<span class="sc">$</span>domain, </span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_cma_para<span class="sc">$</span>mu_hat, </span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>, </span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="multiplier-t-bootstrap-confidence-bands" class="section level2" number="3">
+<h2><span class="header-section-number">3</span> Multiplier-t Bootstrap
+Confidence Bands</h2>
+<div id="scb-for-mean-outcome-function-1" class="section level3" number="3.1">
+<h3><span class="header-section-number">3.1</span> SCB for Mean Outcome
+Function</h3>
+<p>The following plots show the results of multiplier bootstrap. The
+first one displays the SCB for mean outcome function for the use group,
+while the second one is for the coefficient function of the use group.
+All possible NA’s are imputed using
+<code>refund::fpca.face()</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Multiplier-t Bootstrap</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>results_pupil_multiplier <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod, </span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;multiplier&quot;</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>), </span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>results_pupil_multiplier <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_multiplier)</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_multiplier,</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">18</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">22</span>, <span class="sc">-</span><span class="dv">24</span>), </span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_multiplier<span class="sc">$</span>domain, </span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_multiplier<span class="sc">$</span>mu_hat, </span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="scb-for-coefficient-function-1" class="section level3" number="3.2">
+<h3><span class="header-section-number">3.2</span> SCB for Coefficient
+Function</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>results_pupil_multiplier_para <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod, </span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;multiplier&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">FALSE</span>, </span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>), </span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>results_pupil_multiplier_para <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_multiplier_para)</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_multiplier_para,</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="dv">5</span>, <span class="fl">5.5</span>, <span class="dv">6</span>), </span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_multiplier_para<span class="sc">$</span>domain, </span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_multiplier_para<span class="sc">$</span>mu_hat, </span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>The following plot displays the SCB and the corresponding SCRs of
+specified levels for the overall mean outcome function. The solid black
+line represents the sample mean.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>results_pupil_multiplier_overall <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;multiplier&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>), </span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>results_pupil_multiplier_overall <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_multiplier_overall)</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_multiplier_overall,</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">18</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">22</span>, <span class="sc">-</span><span class="dv">24</span>), </span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_multiplier_overall<span class="sc">$</span>domain, </span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_multiplier_overall<span class="sc">$</span>mu_hat, </span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>, </span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="an-extended-example" class="section level2" number="4">
+<h2><span class="header-section-number">4</span> An Extended
+Example</h2>
+<div id="correlation-and-multiplicity-adjusted-cma-confidence-bands-1" class="section level3" number="4.1">
+<h3><span class="header-section-number">4.1</span> Correlation and
+Multiplicity Adjusted (CMA) Confidence Bands</h3>
+<div id="scb-for-mean-outcome-function-2" class="section level4" number="4.1.1">
+<h4><span class="header-section-number">4.1.1</span> SCB for Mean
+Outcome Function</h4>
+<p>To further illustrate the power of
+<code>SCoRES::SCB_functional_outcome</code> for constructing SCBs for
+multiple group variables, we add age and gender as covariates, and
+analyze the 40-year-old male user group by specifying
+<code>group_name = c(&quot;use&quot;, &quot;age&quot;, &quot;gender&quot;)</code> and
+<code>group_value = c(1, 40, 0)</code>. We set
+<code>fitted = TRUE</code>.</p>
+<p>The function-on-scalar regression model is</p>
+<p><span class="math display">\[
+\text{percent_change}_i(t) = \beta_0(t) + \beta_1(t) \text{use}_i +
+\beta_2(t) \text{age}_i + \beta_3(t) \text{gender}_i + b_i(t) +
+\epsilon_i(t),
+\]</span></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>pupil_fpca <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">prepare_pupil_fpca</span>(pupil, <span class="at">example =</span> <span class="st">&quot;extended&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>fosr_mod <span class="ot">&lt;-</span> mgcv<span class="sc">::</span><span class="fu">bam</span>(percent_change <span class="sc">~</span> <span class="fu">s</span>(seconds, <span class="at">k=</span><span class="dv">30</span>, <span class="at">bs=</span><span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>            <span class="fu">s</span>(seconds, <span class="at">by =</span> use, <span class="at">k=</span><span class="dv">30</span>, <span class="at">bs =</span> <span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>            <span class="fu">s</span>(seconds, <span class="at">by =</span> age, <span class="at">k =</span> <span class="dv">30</span>, <span class="at">bs =</span> <span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>            <span class="fu">s</span>(seconds, <span class="at">by =</span> gender, <span class="at">k =</span> <span class="dv">30</span>, <span class="at">bs =</span> <span class="st">&quot;cr&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi1, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi2, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi3, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>            <span class="fu">s</span>(id, <span class="at">by =</span> Phi4, <span class="at">bs=</span><span class="st">&quot;re&quot;</span>),</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>            <span class="at">method =</span> <span class="st">&quot;fREML&quot;</span>, <span class="at">data =</span> pupil_fpca, <span class="at">discrete =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>The SCBs are estimated using both options separately for the mean
+outcome Y(t) of the specified group:</p>
+<p><span class="math display">\[
+E[\text{percent_change}(t) | \text{use} = 1, \text{age} = 40,
+\text{gender} = 0]= \beta_0(t) + \beta_1(t) + 40*\beta_2(t),
+\]</span></p>
+<p>The following plots show the SCBs and inverse SCBs for the mean
+outcome function. The first one is from CMA approach and the second is
+from multiplier bootstrap.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># CMA approach</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>results_pupil_cma <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod, </span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;cma&quot;</span>, </span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>, </span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>, </span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>                                                     <span class="st">&quot;age = 40&quot;</span>, </span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>                                                     <span class="st">&quot;gender = 0&quot;</span>),  </span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>results_pupil_cma <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_cma)</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_cma,</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">18</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">22</span>, <span class="sc">-</span><span class="dv">24</span>), </span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_cma<span class="sc">$</span>domain, </span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_cma<span class="sc">$</span>mu_hat, </span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>,</span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="multiplier-t-bootstrap-confidence-bands-1" class="section level3" number="4.2">
+<h3><span class="header-section-number">4.2</span> Multiplier-t
+Bootstrap Confidence Bands</h3>
+<div id="scb-for-mean-outcome-function-3" class="section level4" number="4.2.1">
+<h4><span class="header-section-number">4.2.1</span> SCB for Mean
+Outcome Function</h4>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Multiplier-t Bootstrap</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>results_pupil_multiplier <span class="ot">&lt;-</span> SCoRES<span class="sc">::</span><span class="fu">SCB_functional_outcome</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>                                          <span class="at">data_df =</span> pupil,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>                                          <span class="at">object =</span> fosr_mod,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>                                          <span class="at">fitted =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>                                          <span class="at">method =</span> <span class="st">&quot;multiplier&quot;</span>, </span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>                                          <span class="at">alpha =</span> <span class="fl">0.05</span>, </span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>                                          <span class="at">outcome =</span> <span class="st">&quot;percent_change&quot;</span>, </span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>                                          <span class="at">domain =</span> <span class="st">&quot;seconds&quot;</span>, </span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>                                          <span class="at">subset =</span> <span class="fu">c</span>(<span class="st">&quot;use = 1&quot;</span>, </span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>                                                     <span class="st">&quot;age = 40&quot;</span>, </span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>                                                     <span class="st">&quot;gender = 0&quot;</span>), </span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>                                          <span class="at">id =</span> <span class="st">&quot;id&quot;</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>results_pupil_multiplier <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(results_pupil_multiplier)</span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="fu">plot_cs</span>(results_pupil_multiplier,</span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">18</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">22</span>, <span class="sc">-</span><span class="dv">24</span>), </span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>        <span class="at">x =</span> results_pupil_multiplier<span class="sc">$</span>domain, </span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a>        <span class="at">mu_hat =</span> results_pupil_multiplier<span class="sc">$</span>mu_hat, </span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Seconds&quot;</span>, </span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Percent_Outcome&quot;</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a>        <span class="at">level_label =</span> T, </span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a>        <span class="at">min.size =</span> <span class="dv">40</span>, </span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a>        <span class="at">palette =</span> <span class="st">&quot;Spectral&quot;</span>, </span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a>        <span class="at">color_level_label =</span> <span class="st">&quot;black&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAEgCAMAAABrWDzDAAABSlBMVEUAAAAAADIAADoAAGYAAP8ADVEAKAAAMn0AOjoAOmYAOpAAZrY6AAA6ACg6ADo6AGY6OgA6Ojo6OmY6ZpA6ZrY6kLY6kNtJAABNTU1NTW5NTY5NbqtNjshYtv9mAABmADpmAGZmOgBmOjpmOmZmkLZmkNtmtttmtv9uTU1uTW5uTY5ubo5ubqtuq+R9MgB9v96IiIiOTU2OTW6OTY6Obk2OyP+QOgCQZgCQZjqQkGaQtpCQttuQ2/+ZmZmeWQCrbk2rbm6rbo6ryKur5OSr5P+zs7O2ZgC2Zjq2kDq2kGa225C229u22/+2//+8//+/fTK/3t7Ijk3I///bkCjbkDrbtmbbtpDb25Db29vb2//b/7bb///e3r/e3t7kq27k////AAD/pQD/tmb/tpD/yI7/25D/27b/29v/5Kv//7b//8j//9v//+T///8hNOwnAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAU3UlEQVR4nO2d+X8cNxnGBydAa5sWeoRNWwwBWqdAYAPEFJotpaTbFmIgYblq7IYlLnac+f9/RZpjdw5p9OocvZr3+bSxd3aekXbfr18dcyjLSSQLZWNXgIRbBBDJSgQQyUoEEMlKEwDoy/f2s+yFdwb2+JTt8PYy2z2pXq+ya8du69A4eGJKH6A1o4NrT74Hf/uQADJS8gCdV/xk2Q3ZLuts535rg3uA0lXyAC2z7LWT/OrTrMgBV58wnl59WGzf/cet4r0lp+vacZkkzm9lOz/8tADoy/cy9vtJa1+29fts69v8yNv3uS4PstePsmsPm5v5wd4paFxKS8+veAv74n1R3TEodYBYXMu2a8kDx15x8YSzzOqWrQnQutrKYl6lLh747b711u1vddNUHnr3pLG5cbDi4MLSr442G1EqdYBYPA+3r5bZzvv5lwc8miyEr5+wX1l011VMd0+uihzyt322lf26+5Dbb+SNfYut7J+d+833uRgd7Cj/bGyuDrYFSFg62/VtvlHeRYtbkwKIBZmHuwBmWTRTqzZAFQ/LMrDcuCrDXe9bbv3vK3/Mm+9Xx97blrdqH6w4uLh0tteL7wf9StxqUgBVL4ofZa+kD1AZ/iKw7QaoAVB1rM37XBUejc2NgzUP3i39E96AvfavsF+LO6UO0KYP9MmrD7UAqjswMoCa71cF3WhvBgJU9LoHxoiRK3WAGqOwa8ftRkQMUKcJq47RAIjtcP6D9zudq2YGqjcPN2FbgJj+9yu0EwfJA9SaB2p1YwUAFd3jst/Lfn3xYdW73e5bdIyvWKtz2Hyfq8KjsXm4E10fkaWsd9j4ngCKVvVMNI9YNZDmwRICtNl5O4zv7LsdpTfe56oAam4um7NvdYfx7SNWw3gahcWr5rmwciqvmhwUAFTM/b2+nUjcTPtteyx8IrGcUty8z1UD1Nz891tshNWbSOyUfvUZr95mQhKbJgDQyEr8vAgB5E0sJ/EzG7fQtk4gEUD+VJ+vOFTvilcEkD9dffZNhs8rmOeZ1SKASFYigEhWIoBIViKASFYigEhWIoBIViKASFbSAehjEqkrLYCaL041jA58ZHNlc1scATQ5GwFENisbAUQ2KxsBRDYrGwFENisbAUQ2KxsBRDYrW2CAnt2dvflFvbODauD4klO2hQXo+W/v5Wdv1TsbV2Ox1Zz9r2M1KY5swYpTAfTsF4/zix89rnYGVGPRUdZWCZABQyhig8IWFqCLn3yRP/v5g7w8EXYq0byjBjGdfaqt5QvZ4Uh4pALo6Zs1QPlABurmG1mSqZuwhXwXmVD8caOwjZWB8kGAmuQMH7FqwiqCwAihiA0KW4x9oDqhQIDgPoMkhCI2KGyhR2F3AKMwncbotHYsQAlLVJyGyOa5uNHmgRZbhHRshqWRzVdxI85EbxDSsxmWRjY/xY16KqPuTWvaDEsjm4/iRj4XVg3HdG2GpZHNfXFjn0wFE4QiNihsaQEEJghFbFDYEgMIShCK2KCwpQYQkCAUsUFhI4CsSiNbcgDBCEIRGxS2JAFSE4QiNihs6QGUQ+YTUcQGhS1BgCCNGIrYoLClCFCuTkEoYoPCliRAaoJQxAaFjQCyL23StjQBUhKEIjYobIkClBNAgWzpAjRIEIrYoLCNCZDXO4zm84xuFUOneDKQIgWh+ONGYUu1CVP0glDEBoUtZYAGCEIRGxS2dAEaTEEoYoPCljpAEoJQxAaFLWGAhlIQitigsCUPkJggFLFBYUsZoIEUhCI2KGzpAyQkCEVsUNgSB0iWglDEBoUtaYDkKQhFbFDYUgdIkoJQxAaFLW2ApCkIRWxQ2Aggh6VN0eYHoFWWHa52T4YPEeRJ9ZI2DEVsUNi8ALTc/fzg8Opob/gQ4QDqE4QiNihsPgC6PDhk/+Xra8eDhwizVoY4BaGIDQobAeS0tOnZvDRhK96EXR7cGD5EKIBEBKGIDQqbn070mj9nXsFPqOWeCCCvtsSH8XmVgvRthqVNzhYOoGKJgzEWnBOlIBSxQWHzAtD5frFWSqsT/XT2xmNXC87p+QggnzYfAIlmgB7d/IhlIO0F5wzr0ZKoDUMRGxQ2T8N4wXscHNiCc67F7zEMVRbJSnUGkgEEW3DOHuS2BG0Yij9uFDYvfaD2FOKj2Yx3e9oZKA+5ajMB5M8WrBNdADRKH0iUglDEBoXNTydaNIfIwYEtOGdfj44IIH+2sJ3oUeaBckEbhiI2KGx+MpAIoP7ODqoBBahLEIrYoLD56QO9fAw4BAGUgs1PE5YJOtH9nR1UA+ojgHzZ0j+ZWqibglDEBoWNAPJQ2pRsfgBaRXQ9UCECyJfNC0Ar3vuJ5IrESh2CUMQGhc3jPFAc10RXIoA82aYDUIsgFLFBYZtOE0YAebFNpBPdbcNQxAaFTd+3KO70RDaM76YgFLFBYdPzLSohBCgngLzYwCeTWlIAxK/nUN4aTwAlYVP4FmIpAFpyduJ4uMJWrTYMRWxQ2GQ+CTkggGIcxuftFIQiNihsPd8wOQQQ2SQ+EDjAJsxmHujyu/dz3v5lmeoBVW2fWs02DEVsUNjyUy1yYAABH64gvDPog6/87PT03z/9+l9OP2D/OxWtQedWc3PJDmk9jL88yHZYBjp/qf5HJZ2/G8pAbmztZDJ3n4Es+kDrvS07HgDaEBRrbOK2CVmIC6AKm6sj1gFaQjpBmvOgBJCRbYgF5wCtslpG80BV3lm670QTQNo2CAv+MpBKAwBdHuyxLKTIYNKPLdVi85yO8WMTvQ3KggeAgGoDtKrGbQVARevnvA/USEEoQxrIpsmClwxkcVsPATSazYQEI4CyDJKByhnBASmaMA+d6G0bhiSk4WyGmUQToKpzDGzC1goAJPNAReK6/HaWffVPgA+u+W0RQF0ZgaALULYhpxIMIP0mbJN5Vrsn6utBtj6w6jYs5pCGs2mDoA1QFxwtgFRNkACgdTUNXYzjVAA2fGARQIW0QdAFqJdytACqOtE7Rn2gAqCqIwSYDdD9kiuCogtpOJsWCNoAKcCBAQSUDKDlE4+6fv36FAG67lH/MZBPgFY7BJBzGy6AikckqhowvnNW7M5THj9e8ZOfCfEMEC/ntC53Ij9jBEhUzwKgZcHO+b7eRfXVTDQ3+waIpaDxc0IYW93niBEgkThA9eBJ2QcWNWGr0uxtFFYvYYiOBF2bbWdYIkEf2fWpjO0jWlWLpgoAOv/GfjmRuASczW/4NDQBgEwiqgJBPrpyDdA28RhMJP61rOZ3Lg++lmVfc38qg6sgCAcJJibj8bjYpprQiQygeiJxvePjisRSBUBzbZthaUFtFhHt2YATOpE1YYVqcAggnZ0tI7qxqVOO2Kcn/U70xe3Z7B7sQeP1KRAPZ+O5+JfEPrW2z6y0MDb7iGqknI7cXw9UD+Obt/XwFVYu3n0AWXDO70QiG0LyoWciAI00CDdQJwyAicR2B+gpp+bRPcBiK6vskACC2hIFSCKWhdoLzvEZYaZiZvj0z0UC5fcVZiEAms+rck8x/0QLkOxzdQG6/N7x5ne+Uo9ywbliIjEEQP2VwCGKKgMtnEwwjwMQNAMVAJULzj27eydXLjinNQCDfMlCLcrJRANnNAAZ9Wo9zOcIfFYfTp6BLm6zMZhywbnqnrLD+qdpPYa1wA2QbkRLKQdYtgA5+XBSgEp+lAvONS6mvzpSn8+X1kMhzADBI1oKPK9jBZCr70QK0NmM655qHqgxA716AdSMmU73mxE0OkDgiJYKMCHo9jsZ6kT3d5Ycr3yywst/IIA6r/VI0J0V1API03fiBCCvl7SWA7FiJGZA0HgAjTuqch4DnwD5nYl+QgDFDxD08S7NSxpPA13S+mQLUJaNf6kp9Cd8xgcPQKLPafF8oECXtD5pZiDtFDROBuJ9jgQBEsn6+UCrLXSwyUTD2MzNRvLxXpva6DHbXg8U8MP1ZPt8oCY0IQAa9cuC2KDwNMdbxgCF/nAC2d4X1pyB9grQ6cIoBQUGSB8eI4CsKukFoOJ6jqiW/e7ZEACkJkE80wMHyMVn8wEQ7Lka4wKUG7VhAQFSkiCdJwQA5PCzxdUHclUPgG1hkoLCAaQiYWCWWQGQ48/mJwPZAeR80NjXZijv4lO7tzkdqAf4OrWl6AOB7imNAyA9gsIApJj1SR8g6EM2hTPR7GeAD9AEKIaZ5sZP3rmZBEDymWigKAOJVPRTJgGQSDGvmdqzGXSj/QM00BuGXp3h9Aovb75hgFb8slTVfYEEUE8Dwyn4xT1h77r1AtBy9/ODw9jWTO3ZFov2WvJ+S4NIlEoqesD4hJ4u9zQPxKeClGfjTRY5c6l5sQJdNEvQSVdnyzLLZdzwSA8gNZBqWZ7o1mzDfP5xC9oinbYrTCXd+QabsBVvwgzXTHVSD6BNmyCPsREwMQfjE6qSDn3DnWjYmqkOqpEKQEIs5iB8wlXSqS+BYfwGIDhBnmIjQcMIHwLIRT2gNt0U5CU2UnzUp9XDVdK5bxAg/pQy9TUd8QAEJshHbGT8hD6tHhNAS85O9PNAXJopyENsZOlnMQhQ4EoGK87Bqs1O6gG2aaYg97GR4zMAUOhKhisOLUBAgpzHZgAfKUDBKxmwuHoeqFh0MP55oFw3BbmOzRA+QoDGqGTI4pDNA+W6KchtbIbxEQE0QiXDFodtGL85ozrGH7eIn9Yrp8/+8mXzAZDtNdH29dCwjQaQIv10ALItzZvNYydapWgAghPk7stSpp8WQLalebR5OpkKeMb8pAFSp58GQNal+bT5yUCwi+odVMNB9XUIcvVlAdLPFiDr0rzapt6JroIJHMo7+rIg6WcR+uJmAsjQ1kgAAUrblKjEB8mSQn4AQnFRfS2NFOTky4K0XkVtwpIQE0A4LqqvpZGCXHxZQH4clebd5mkY37sm+uls9sZj2HphDuqhZ4MT5ApXED8EUAMgvr7B2Vs5ZL0wF/XQszUD6bs0GD+uSgtg8zQPJLqonkEEWC/MST00bWCCnMw6NfER8uOstBC2gCdTWepprxc29k1IG5V3XwW4t6p7w1eaN3dZaGAYf3H75gP1emGOQNa1QVOQZWmA5sthaWFsAeaByvXCOisW5tECNESQXWnq5stlaYFsHgBayk5igNZMdVIPbRuQIKvS9NKPbWmhbO4B4st9rboEVW2Xar0wV/XQt7Vi6qM0zebLsrRwNucAFRcD9a8IOpvNWB8oznkgrnZUPZSmbL76hU4ToOJiIH5jmFJRAQQjyLw07fRjVVpAGwFUqRNax6Wp+HFbWkgbAVSrG1uXpSn4gVcSVFpQGwFUqxddd6W1n1UHxGe6AG2We8JxReJGAILMSlsMAqRXSYCQAwRXnAC1AuyktPbtFXB+CCCFYgMIQJBJaYv20zLh/BBACsUK0ABBBqUtmgDB+z+GpYW3EUANCeNsV9qiCZAePwSQQvECJCVIu7RFEyCd5suotDFsBFBTkqbGuLRFEyBdfggghSIESEbQQmFTHG1uxA8BpFCMAEkJWhiUtvHOB5KaSSVjshFAHUkJWuiWtnXOjfghgBSKGyDRJRdapTV8cyN+CCCF4gSoEfg+QRqlNW3z9pEcVDIeGwHUU4OgLkJzaPDbNjN+CCCFYgWoGf0OQnNY/DvYtR8576iSsdgIIIGk2WMOQaCDDzsCimfVRREBPYDGvotNLtXdf1Bv3x/qEyBVIhlImoPUTy3spZ8MZDOqZBQ2asLE6kHQAUjMQhefRWfNAseVjMFGAIklyCOL3pObBz1bfnA8LTOKCKQDkBgh9QpeIn5wPC0zigikBJDoUSx6AHVaPi+VHN1GAMnVAwKwhqAUIF+VHNtGAA1JigQEn/ayO/4qOa6NABpUB4o5mKDusjs+KzmqjQAaVgcg4DruvWV3/FZyTBsBpFCHBNBi3L1ld3xXckQbAaRSFyDOxzBDvXdRkBBFBFIEqH1lmCTHDPKDg4QoIpAkQJ2LmzcIiRkS3XuKgoQoIpAoQJ37c+QMCagKWMlRbAQQUAKASmKy/q8dfnCQEEUEEgao85SEDkSSBi18JYPbCCC4tE+mjlFJAshFPTzZNAEap5IEkIN6+LJpATRWJQkg+3r4s5nwg4OEKCIwBBBfKyzeB43Dbfr84CAhiggMAXQ2uxfpgnO6Nk18kJAQRQSGlnv68S/v5dEutqJp08IHCQlRREAO0PMPf8+yT6QLzhlJtFgc3fplKTlAZ3d48xXrgnNmNlj6cVVapLYAGYgvOMdSz/NWBsoTAEhEkMfS4rQFasLOZlx3UukDkc1TcaphfLwLzpEtighMYR6IbB6LS38mmmxeiyOAJmcjgMhmZSOAyGZlI4DIZmUjgMhmZSOAyGZlI4DIZmUbEyASqSsdgJzoY/UuVFqEpcmKI4CoNKviggNESksEEMlKBBDJSgQQyUoEEMlKoQHaXB8boqzbs9m9YKU9nc3eCPfZquv9Qolf4Sz+dIEBehrwS+Y3A1y8+yBQafwvY3PxbwidBfzjyB9JywoL0KObH4XLQE95OOWf3IOCpld+32coPf9Q+neYchOW59tbkoIoYAYq7/sMpWd3Z7LeQNoA8ZtKguni9s1wtJb3fYYS7wlIslDSAD27eydcYXnIfFfd9xlU4t5AygBd3A78FYfrcVX3fQYqrdTkAArLT+spAiEUMgPxD/f8dzEM40MCVP6VBvuWWXEB+0Dh54EkH45moklWIoBIViKASFYigEhWIoBIViKASFYigEhWIoCkWmVZtnMfuPP62rHPusQrAkimFUdinR3C9iaASG1dHRXoLHdPQLsTQKS2ro5ubH/NMs4H/7mXb36ev/Sb/YxnqMuDbOfXbIdz9hKasZIRASTTOstKhK6OGC2r3RP+8/LgsHjN/z/fZ9mJNXSXBzfY9mvH5y+xDtP5/sQIIoDk4r3ovap1YuQUgOTVa/ZPwQrbWLxmIJ2/fDxiZccSATSoy4Pdk1W5xOqNupuz5t0iBk6ZcV66vypeM3qWZQs3LRFAw6oBybf9ZClARW9oap1pAkiiqsHiTVQ1GbRpwvjrdd3nqZqwmi7eSZqUCCCZlpyTssPMUgyjpu48bzrRFUCXB3tFJ7pgqKZsMiKApCr6PnwgxoftJU2dYXwJ0GYYv9aZuk5FBBDJSgQQyUoEEMlK/wfUu0GD1DKeQgAAAABJRU5ErkJggg==" /><!-- --></p>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-crainiceanu2024functional" class="csl-entry">
+Crainiceanu, C. M., Goldsmith, J., Leroux, A., &amp; Cui, E. (2024).
+<em>Functional data analysis with r</em>. Chapman; Hall/CRC.
+</div>
+<div id="ref-Telschow:2022" class="csl-entry">
+Telschow, F. J. E., &amp; Schwartzman, A. (2022). Simultaneous
+confidence bands for functional data using the gaussian kinematic
+formula. <em>Journal of Statistical Planning and Inference</em>,
+<em>216</em>, 70–94. <a href="https://doi.org/10.1016/j.jspi.2021.05.008">https://doi.org/10.1016/j.jspi.2021.05.008</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

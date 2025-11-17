@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Zhuoran (Angela) Yu" />
+
+<meta name="date" content="2025-11-12" />
+
+<title>Methods</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Methods</h1>
+<h4 class="author">Zhuoran (Angela) Yu</h4>
+<h4 class="date">2025-11-12</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#definition-of-inverse-set-and-introduction-of-the-estimation-method" id="toc-definition-of-inverse-set-and-introduction-of-the-estimation-method"><span class="toc-section-number">1</span> Definition of Inverse Set and
+Introduction of the Estimation Method</a></li>
+<li><a href="#linear-function-on-scalar-regression-fosr" id="toc-linear-function-on-scalar-regression-fosr"><span class="toc-section-number">2</span> Linear Function-on-Scalar Regression
+(FoSR)</a></li>
+<li><a href="#construction-of-simultaneous-confidence-bands-for-functional-regression-model" id="toc-construction-of-simultaneous-confidence-bands-for-functional-regression-model"><span class="toc-section-number">3</span> Construction of Simultaneous
+Confidence Bands for Functional Regression Model</a></li>
+<li><a href="#construction-of-simultaneous-confidence-bands-for-linearlogistic-regression-model" id="toc-construction-of-simultaneous-confidence-bands-for-linearlogistic-regression-model"><span class="toc-section-number">4</span> Construction of Simultaneous
+Confidence Bands for Linear/Logistic Regression Model</a></li>
+<li><a href="#construction-of-scb-for-spatial-generalized-least-squares-model" id="toc-construction-of-scb-for-spatial-generalized-least-squares-model"><span class="toc-section-number">5</span> Construction of SCB for Spatial
+Generalized Least Squares Model</a></li>
+</ul>
+</div>
+
+<div id="definition-of-inverse-set-and-introduction-of-the-estimation-method" class="section level2" number="1">
+<h2><span class="header-section-number">1</span> Definition of Inverse
+Set and Introduction of the Estimation Method</h2>
+<p>The identification of domain sets whose outcomes belong to predefined
+subsets can address fundamental risk assessment challenges in
+climatology and medicine. A motivating example involves estimating
+geographical regions where average difference between summer and winter
+temperatures exceeds a certain benchmark, which helps policymakers focus
+on specific areas that are at higher risk for effects of climate
+change.</p>
+<p>Mathematically, the target region corresponding to the inverse image
+of <span class="math inline">\(U \subset  \mathbb{R}\)</span> under an
+unknown function <span class="math inline">\(\mu: \mathcal{S} \to
+\mathbb{R}\)</span>, can be defined as <span class="math display">\[
+\mu^{-1}(U) = \{s \in S: \mu(s) \in U\}
+\]</span> , with <span class="math inline">\(U\)</span> a pre-specified
+subset of a real line <span class="math inline">\(\mathbb{R}\)</span>
+(e.g., <span class="math inline">\([c, \infty)\)</span>).</p>
+<p>A point estimator for the inverse set can be constructed as <span class="math inline">\(\hat{\mu}_n^{-1}(U)\)</span>, where <span class="math inline">\(\hat{\mu}_n\)</span> is an empirical estimator of
+<span class="math inline">\(\mu\)</span> based on <span class="math inline">\(n\)</span> observations. To quantify the spatial
+uncertainty of this estimate, <span class="citation">Sommerfeld et al.
+(2018)</span> introduced the Coverage Probability Excursion (CoPE) sets,
+defined as: <span class="math display">\[
+\text{CR}_{\text{in}}(U) \subseteq \mu^{-1}(U) \subseteq
+\text{CR}_{\text{out}}(U)
+\]</span> which satisfy: <span class="math display">\[
+\mathbb{P}\left(\text{CR}_{\text{in}}(U) \subseteq \mu^{-1}(U) \subseteq
+\text{CR}_{\text{out}}(U)\right) \geq 1 - \alpha
+\]</span> for a pre-specified confidence level <span class="math inline">\(1-\alpha\)</span> (e.g., <span class="math inline">\(\alpha = 0.05\)</span>).</p>
+<p>Existing approaches require restrictive assumptions, including domain
+density of <span class="math inline">\(S\)</span> in <span class="math inline">\(R\)</span>, continuity of <span class="math inline">\(\hat{\mu}_n\)</span> and <span class="math inline">\(\mu\)</span> near thresholds, and large-sample
+guarantees, which limit the applicability. Besides, the estimation and
+coverage depend on setting a fixed threshold level, which is difficult
+to determine.</p>
+<p><span class="citation">Ren et al. (2024)</span> proposed a framework
+that generalizes the estimation of such inverse sets to dense and
+non-dense domains with protection against inflated Type I error, and
+constructs multiple upper, lower or interval confidence regions of <span class="math inline">\(\mu^{-1}(U)\)</span> over arbitrary chosen
+thresholds. The coverage probability is achieved non-asymptotically and
+simultaneously through inverting simultaneous confidence intervals. For
+instance, suppose we are interested in inverse regions <span class="math inline">\(\mu^{-1}([c,\infty))\)</span> for a single value
+<span class="math inline">\(c\)</span>, the inverse confidence regions
+are constructed by inverting simultaneous confidence intervals (SCIs).
+Given SCI bounds <span class="math inline">\(\hat{B}_{l}(\boldsymbol{s})\)</span> and <span class="math inline">\(\hat{B}_{u}(\boldsymbol{s})\)</span>
+satisfying:</p>
+<p><span class="math display">\[
+\mathbb{P}\left(\forall\boldsymbol{s}\in\mathcal{S}:
+\hat{B}_{l}(\boldsymbol{s}) \leq \mu(\boldsymbol{s}) \leq
+\hat{B}_{u}(\boldsymbol{s})\right) = 1-\alpha
+\]</span></p>
+<p>The inner and outer confidence regions (CRs) for the inverse upper
+excursion set <span class="math display">\[\mu^{-1}[c, \infty)\]</span>
+are calculated as:<br />
+<span class="math display">\[
+\text{CR}_{\text{in}}[c, \infty) := \hat{B}_\ell^{-1}[c, \infty)
+\]</span></p>
+<p><span class="math display">\[
+\text{CR}_{\text{out}}[c,\infty) := \hat{B}_u^{-1}[c, \infty)
+\]</span></p>
+<p>The outer and inner confidence regions for the inverse lower
+excursion set <span class="math inline">\(\mu^{-1}\left(-\infty,
+c\right]\)</span> are calculated as:</p>
+<p><span class="math display">\[
+\text{CR}_{\text{in}}\left(-\infty, c\right] :=
+\hat{B}_u^{-1}\left(-\infty, c\right]
+= \left( \hat{B}_u^{-1}\left[c, +\infty\right) \right)^{\complement}
+\]</span> <span class="math display">\[
+\text{CR}_{\text{out}}\left(-\infty, c\right] :=
+\hat{B}_\ell^{-1}\left(-\infty, c\right]
+= \left( \hat{B}_\ell^{-1}\left[c, +\infty\right) \right)^{\complement}
+\]</span></p>
+<p>The inner and outer CRs for the inverse interval set <span class="math inline">\(\mu^{-1}[a, b]\)</span> are calculated as:</p>
+<p><span class="math display">\[
+\text{CR}_{\text{in}}[a, b] := \hat{B}_\ell^{-1}[a, \infty) \cap
+\hat{B}_u^{-1}(-\infty, b]
+\]</span></p>
+<p><span class="math display">\[
+\text{CR}_{\text{out}}[a, b] := \hat{B}_u^{-1}[a, \infty) \cap
+\hat{B}_\ell^{-1}(-\infty, b]
+\]</span> By Theorem 1 from <span class="citation">Ren et al.
+(2024)</span>, these CRs are valid for all <span class="math inline">\(c
+\in \mathbb{R}\)</span>. Therefore we name them as simultaneous
+confidence regions (SCRs).</p>
+</div>
+<div id="linear-function-on-scalar-regression-fosr" class="section level2" number="2">
+<h2><span class="header-section-number">2</span> Linear
+Function-on-Scalar Regression (FoSR)</h2>
+<p>A simple example for function-on-scalar regression model is</p>
+<p><span class="math display">\[
+Y_i(t) = \beta_0(t) + \beta_1(t) X_{i1} + b_i(t) + \epsilon_i(t),
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(Y_i(t)\)</span> is a functional
+outcome</li>
+<li><span class="math inline">\(X_{i1}\)</span> is a scalar
+covariate</li>
+<li>Each <span class="math inline">\(\beta_j(t)\)</span> is a
+coefficient function<br />
+</li>
+<li><span class="math inline">\(b_i(t)\)</span> is a subject-specific
+functional random effect. This captures correlation within subjects over
+time that is not captured by the mean. This term is not always included
+in FoSR models, but it’s generally a good idea because it gives better
+inference<br />
+</li>
+<li><span class="math inline">\(\epsilon_i(t)\)</span> are normally
+distributed iid errors</li>
+</ul>
+<p>Here, the same bases are used for <span class="math inline">\(\beta_1(t)\)</span> and <span class="math inline">\(\beta_2(t)\)</span>.</p>
+<div id="accounting-for-error-correlation" class="section level3" number="2.1">
+<h3><span class="header-section-number">2.1</span> Accounting for Error
+Correlation</h3>
+<p>The fitted GAM model above didn’t take the correlation of residuals
+into account. Here, we combined random effects and FPCA into the GAM
+model to resolve this.</p>
+<div id="modeling-residuals-with-fpca-and-gam" class="section level4" number="2.1.1">
+<h4><span class="header-section-number">2.1.1</span> Modeling residuals
+with FPCA and gam</h4>
+<p>First, fit the mean model:</p>
+<p><span class="math display">\[
+Y_i(t) = \beta_0(t) + \beta_1(t) X_{i1} + e_i(t),
+\]</span></p>
+</div>
+<div id="estimate-the-fpca-for-gamm-fpca-model" class="section level4" number="2.1.2">
+<h4><span class="header-section-number">2.1.2</span> Estimate the FPCA
+for GAMM FPCA model</h4>
+<p>After obtaining residuals from the mean model, FPCA models the
+residuals using equation <span class="math inline">\(e_i(s) = b_i(s) +
+\epsilon_i(s)\)</span>, where <span class="math inline">\(b_i(s)\)</span> follows a mean zero Gaussian
+Process (GP) with covariance function <span class="math inline">\(\Sigma\)</span>, and <span class="math inline">\(\epsilon_i(s)\)</span> are independent <span class="math inline">\(N(0, \sigma_e^2)\)</span> random errors.</p>
+<p>Assuming that <span class="math inline">\(\phi_k(\cdot)\)</span> are
+the eigenfunctions of the covariance operator <span class="math inline">\(K_X\)</span> of <span class="math inline">\(b_i(\cdot)\)</span>, one can express:</p>
+<p><span class="math display">\[
+b_i(t) = \sum_{k=1}^{\infty} \xi_{ik} \phi_k(t)
+\]</span></p>
+<p>The GAMM-FPCA model will be :</p>
+<p><span class="math display">\[
+Y_i(t) = \beta_0(t) + \beta_1(t) X_{i1} + \sum_{k=1}^{K} \xi_{ik}
+\phi_k(t) + \epsilon_i(t),
+\]</span></p>
+</div>
+</div>
+</div>
+<div id="construction-of-simultaneous-confidence-bands-for-functional-regression-model" class="section level2" number="3">
+<h2><span class="header-section-number">3</span> Construction of
+Simultaneous Confidence Bands for Functional Regression Model</h2>
+<p>We consider simultaneous confidence bands (SCBs) for a target
+function <span class="math inline">\(\eta(\cdot)\)</span> on a grid
+<span class="math inline">\(\mathcal{S}\)</span>. For example, <span class="math inline">\(\eta(\cdot)\)</span> could be <span class="math inline">\(Y_i(t)\)</span> or <span class="math inline">\(\beta_1(t)\)</span>. Given an estimator <span class="math inline">\(\hat{\eta}_N(s)\)</span> with pointwise standard
+error <span class="math inline">\(\hat{\zeta}_N(s)\)</span> and a
+normalizing factor <span class="math inline">\(\tau_N\)</span>, we can
+define the simultaneous confidence band for <span class="math inline">\(\eta(\cdot)\)</span> as: <span class="math display">\[
+\mathrm{SCB}(s;q_{\alpha,N})
+= \Big[\, \hat{\eta}_N(s) -
+q_{\alpha,N}\tfrac{\hat{\zeta}_N(s)}{\tau_N},\;
+              \hat{\eta}_N(s) +
+q_{\alpha,N}\tfrac{\hat{\zeta}_N(s)}{\tau_N} \Big].
+\]</span> And we can verify that these bands achieve <span class="math inline">\((1-\alpha)\)</span> simultaneous coverage by <span class="math display">\[
+\mathbb{P}\!\left(\forall s\in\mathcal{S}:\; \eta(s)\in
+\mathrm{SCB}(s;q_{\alpha,N})\right)=1-\alpha,
+\]</span> whenever the critical value <span class="math inline">\(q_{\alpha,N}\)</span> satisfies <span class="math display">\[
+\mathbb{P}\!\left(\max_{s\in\mathcal{S}}\, \tau_N\,
+\frac{\hat{\eta}_N(s)-\eta(s)}{\hat{\zeta}_N(s)} \;&gt;\;
+q_{\alpha,N}\right)=\alpha.
+\]</span></p>
+<p>The <span class="math inline">\(q_{\alpha,N}\)</span> is unknown in
+practice. In SCoRES, we implement two approaches for estimating the
+<span class="math inline">\(q_{\alpha,N}\)</span> for functional
+parameter functions in FoSR model: the Correlation and
+Multiplicity-Adjusted (CMA) bands from <span class="citation">Crainiceanu et al. (2024)</span> based on parameter
+simulations, and a multiplier bootstrap procedure from <span class="citation">Telschow &amp; Schwartzman (2022)</span>. We detail the
+CMA procedure below:</p>
+<div id="correlation-and-multiplicity-adjusted-cma-confidence-bands-based-on-parameter-simulations" class="section level3" number="3.1">
+<h3><span class="header-section-number">3.1</span> Correlation and
+Multiplicity Adjusted (CMA) Confidence Bands Based on Parameter
+Simulations</h3>
+<ol style="list-style-type: decimal">
+<li><p>Simulate model parameters <span class="math inline">\(\boldsymbol{\beta}_1, \ldots, \boldsymbol{\beta}_B
+\overset{\text{i.i.d.}}{\sim} \mathcal{N}(\hat{\boldsymbol{\beta}},
+\hat{V}_{\boldsymbol{\beta}})\)</span>, where <span class="math inline">\((\hat{\boldsymbol{\beta}},
+\hat{V}_{\boldsymbol{\beta}})\)</span> are estimated from a fitted FoSR
+model.</p></li>
+<li><p>For each <span class="math inline">\(b=1,\ldots,B\)</span>,
+compute <span class="math display">\[
+\mathbf{X}_b \;=\; \frac{\mathbf{B}(\beta_b -
+\hat{\beta})}{\mathbf{D}_f},
+\]</span> where the division is element-wise and <span class="math inline">\(\mathbf{B}\)</span> maps parameters to functional
+effects.</p></li>
+<li><p>Define <span class="math display">\[
+d_b \;=\; \max\!\big(|\mathbf{X}_b|\big), \quad b=1,\ldots,B,
+\]</span> where the absolute value is taken element-wise.</p></li>
+<li><p>Estimate <span class="math inline">\(q_{\alpha,N}\)</span> as the
+<span class="math inline">\((1 - \alpha) \cdot 100\%\)</span> quantile
+of <span class="math inline">\(\{d_1,\ldots,d_B\}\)</span>.</p></li>
+</ol>
+</div>
+<div id="multiplier-t-bootstrap-procedure-for-constructing-confidence-bands" class="section level3" number="3.2">
+<h3><span class="header-section-number">3.2</span> Multiplier-t
+Bootstrap Procedure for Constructing Confidence Bands</h3>
+<p>The second is the multiplier-t bootstrap procedure for constructing
+confidence bands. A full introduction to the method can be found in
+previous work from .</p>
+<ol style="list-style-type: decimal">
+<li><p>Compute residuals <span class="math inline">\(R_1^N, \ldots,
+R_N^N\)</span>, where <span class="math inline">\(R_n^N =
+\sqrt{\frac{N}{N - 1}} \left( Y_n - \hat{\mu}_N \right)\)</span>, and
+multipliers <span class="math inline">\(g_1, \ldots, g_N
+\overset{\text{i.i.d.}}{\sim} g\)</span> with <span class="math inline">\(\mathbb{E}[g] = 0\)</span> and <span class="math inline">\(\mathrm{var}[g] = 1\)</span>, where <span class="math inline">\(\hat{\mu}_N\)</span> is the fitted mean value from
+a FoSR model.</p></li>
+<li><p>Estimate <span class="math inline">\(\hat{\epsilon}_N^*(s)\)</span> from <span class="math inline">\(g_1 Y_1(s), \ldots, g_N Y_N(s)\)</span>.</p></li>
+<li><p>Compute <span class="math display">\[
+T^*(s) = \frac{1}{\sqrt{N}} \sum_{n=1}^N g_n
+\frac{R_n^N(s)}{\hat{\epsilon}_N^*(s)}
+\]</span></p></li>
+<li><p>Repeat steps 1 to 3 many times to approximate the condition law
+<span class="math inline">\(\mathcal{L}^* = \mathcal{L}\!\left(T^* \mid
+Y_1, \ldots, Y_N\right)\)</span>. Take the <span class="math inline">\((1 - \alpha) \cdot 100\%\)</span> quantile of
+<span class="math inline">\(\mathcal{L}^*\)</span> to estimate <span class="math inline">\(q_{\alpha, N}\)</span>.</p></li>
+</ol>
+<p>At step 2, we allow three choices for the multiplier distribution
+<span class="math inline">\(g_i\)</span>, each with mean zero and unit
+variance:</p>
+<ol style="list-style-type: decimal">
+<li><p><code>rademacher</code>: <span class="math inline">\(g_i \in
+\{-1,+1\}\)</span> with equal probability;</p></li>
+<li><p><code>gaussian</code>: <span class="math inline">\(g_i \sim
+\mathcal{N}(0,1)\)</span>;</p></li>
+<li><p><code>mammen</code>: a two–point distribution with mean <span class="math inline">\(0\)</span> and variance <span class="math inline">\(1\)</span> from .</p></li>
+</ol>
+<p>Unless stated otherwise, we use the <code>rademacher</code>
+multipliers.</p>
+<p>At step 3, we consider two alternatives for the pointwise standard
+errors <span class="math inline">\(\hat{\epsilon}_N^*(s_j)\)</span>:</p>
+<ol style="list-style-type: decimal">
+<li><p><code>regular</code>, <span class="math display">\[
+\hat{\epsilon}_N^*(s_j)
+=
+\sqrt{\frac{1}{n}\sum_{i=1}^n\big(Y_i(s_j)-\hat{\beta}(s_j)\big)^2/(n-1)}\,;
+  \]</span></p></li>
+<li><p><code>t</code>, <span class="math display">\[
+\hat{\epsilon}_N^*(s_j)
+= \sqrt{\frac{N}{N-1}\,\Big|\mathbb{E}_b\!\big[Y^{b}(s_j)^2\big]
+   - \big(\mathbb{E}_b[Y^{b}(s_j)]\big)^2\Big|},
+  \]</span> where expectations are taken over bootstrap replicates and
+<span class="math inline">\(Y^{b}(s_j)\)</span> denotes the perturbed
+sample at iteration <span class="math inline">\(b\)</span>. The absolute
+value improves numerical stability when subtracting nearly equal
+quantities.</p></li>
+</ol>
+<p>Unless noted otherwise, we report results using the <code>t</code>
+estimator.</p>
+</div>
+</div>
+<div id="construction-of-simultaneous-confidence-bands-for-linearlogistic-regression-model" class="section level2" number="4">
+<h2><span class="header-section-number">4</span> Construction of
+Simultaneous Confidence Bands for Linear/Logistic Regression Model</h2>
+<p>We next describe the bootstrap algorithm used to construct
+simultaneous confidence intervals (SCIs) for the mean outcome of
+regression on a fixed test design matrix. We also use the same
+procedures for the construction of SCIs for the regression coefficients.
+For details of this algorithm, please refer to .</p>
+<p>Suppose we have training data outcome <span class="math inline">\(y\)</span>, design matrix <span class="math inline">\(X\)</span>, and a fixed test design matrix <span class="math inline">\(\tilde{X}\)</span>. Let <span class="math inline">\(f(\beta, X)\)</span> denote the fitted regression
+function. The algorithm proceeds as follows.</p>
+<p>First, we estimate <span class="math inline">\(\hat{\beta}\)</span>
+on the training data <span class="math inline">\((y, X)\)</span> using
+least squares. Then we compute the estimated mean outcome on the test
+design matrix <span class="math inline">\(\hat{E}(\tilde{y}) :=
+f(\hat{\beta}, \tilde{X})\)</span>, together with its standard deviation
+<span class="math inline">\(\hat{\sigma}\)</span>.</p>
+<p>For bootstrap samples <span class="math inline">\(b=1,\ldots,L\)</span>, repeat:</p>
+<ol style="list-style-type: decimal">
+<li><p>Resample <span class="math inline">\((y_b, X_b)\)</span> with
+replacement from the training data.</p></li>
+<li><p>Fit the model on the resampled data to obtain <span class="math inline">\(\hat{\beta}_b\)</span>.</p></li>
+<li><p>Compute the estimated mean <span class="math inline">\(\hat{E}(\tilde{y}_b):=f(\hat{\beta}_b,
+\tilde{X})\)</span> and its pointwise standard deviation <span class="math inline">\(\hat{\sigma}_b\)</span>.</p></li>
+<li><p>Calculate the standardized absolute residuals on the test design
+grid, <span class="math display">\[
+  r_b = \frac{\big| \hat{E}(\tilde{y}_b) - \hat{E}(\tilde{y})
+\big|}{\hat{\sigma}_b}.
+  \]</span></p></li>
+<li><p>Record the maximum value of <span class="math inline">\(r_b\)</span> as <span class="math inline">\(r^{\max}_b\)</span>.</p></li>
+</ol>
+<p>After <span class="math inline">\(L\)</span> bootstrap iterations,
+take the <span class="math inline">\((1-\alpha)\)</span> quantile of the
+empirical distribution of <span class="math inline">\(\{r^{\max}_b\}_{b=1}^L\)</span> as the threshold
+<span class="math inline">\(a\)</span>. The SCI on the test design
+matrix is then given by <span class="math display">\[
+\Big( \hat{E}(\tilde{y}) - a \times \hat{\sigma}, \;\;
+\hat{E}(\tilde{y}) + a \times \hat{\sigma} \Big).
+\]</span> For logistic regression, the SCI is further transformed back
+to the data scale using the link function.</p>
+</div>
+<div id="construction-of-scb-for-spatial-generalized-least-squares-model" class="section level2" number="5">
+<h2><span class="header-section-number">5</span> Construction of SCB for
+Spatial Generalized Least Squares Model</h2>
+<p>We also provide tools in SCoRES for estimating SCB of geographic
+data, however, their use is currently limited to the spatial generalized
+least squares model.</p>
+<p>Let the spatial domain be sampled on spots <span class="math inline">\(s\in\mathcal S\)</span> with coordinates <span class="math inline">\(s=(x_s,y_s)\)</span>. At each spot <span class="math inline">\(s\)</span>, we observe <span class="math inline">\(n\)</span> outcomes <span class="math inline">\(\mathbf z_s\in\mathbb R^{n}\)</span> with design
+matrix <span class="math inline">\(\mathbf X\in\mathbb R^{n\times
+p}\)</span>. We fit a spot-specific generalized least squares (GLS)
+model</p>
+<p><span class="math display">\[
+\mathbf z_s=\mathbf X\boldsymbol\beta(s)+\boldsymbol\varepsilon_s,\qquad
+\boldsymbol\varepsilon_s\sim \mathcal N\!\left(\mathbf 0,\ \mathbf
+V_s\right),
+\]</span></p>
+<p>where the variance-covariance matrix within the spot encodes the
+prespecified correlation structure <span class="math inline">\(\mathbf
+V_s\)</span>.</p>
+<p>SCoRES allows users to directly input the matrix <span class="math inline">\(\mathbf V_s\)</span> for each spot <span class="math inline">\(s\)</span>, or specify the correlation structure
+<span class="math inline">\(\mathbf R\)</span>.</p>
+<p>Assume we are interested in the linear functional <span class="math inline">\(\eta(s)=\mathbf w^\top
+\boldsymbol\beta(s)\)</span>, with <span class="math inline">\(\mathbf
+w\)</span> as a weight vector for the specific linear combination. The
+pointwise estimated standard error is</p>
+<p><span class="math display">\[
+\widehat{\zeta}(s)=\sqrt{\mathbf w^\top \mathrm{Var}(\beta(s))\, \mathbf
+w}.
+\]</span></p>
+<p>To quantify uncertainty uniformly across spots, we construct a
+simultaneous confidence band (SCB) for <span class="math inline">\(\eta(\cdot)\)</span> on the grid <span class="math inline">\(\mathcal S\)</span>:</p>
+<p><span class="math display">\[
+\mathrm{SCB}(s;\,q_\alpha)=\Big[\
+\widehat{\eta}(s)-q_\alpha\,\widehat{\zeta}(s),\ \
+\widehat{\eta}(s)+q_\alpha\,\widehat{\zeta}(s)\ \Big],\qquad
+s\in\mathcal S,
+\]</span></p>
+<p>where <span class="math inline">\(q_\alpha\)</span> satisfies</p>
+<p><span class="math display">\[
+\mathbb P\!\left(\max_{s\in\mathcal
+S}\frac{|\widehat{\eta}(s)-\eta(s)|}{\widehat{\zeta}(s)}
+\le q_\alpha\right)= 1-\alpha.
+\]</span></p>
+<p>We estimate <span class="math inline">\(q_\alpha\)</span> by
+multiplier-<span class="math inline">\(t\)</span> bootstrap method
+introduced before.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-crainiceanu2024functional" class="csl-entry">
+Crainiceanu, C. M., Goldsmith, J., Leroux, A., &amp; Cui, E. (2024).
+<em>Functional data analysis with r</em>. Chapman; Hall/CRC.
+</div>
+<div id="ref-Ren:2024" class="csl-entry">
+Ren, J., Telschow, F. J. E., &amp; Schwartzman, A. (2024). Inverse set
+estimation and inversion of simultaneous confidence intervals.
+<em>Journal of the Royal Statistical Society Series C: Applied
+Statistics</em>, <em>73</em>(4), 1082–1109. <a href="https://doi.org/10.1093/jrsssc/qlae027">https://doi.org/10.1093/jrsssc/qlae027</a>
+</div>
+<div id="ref-Sommerfeld:2018" class="csl-entry">
+Sommerfeld, M., Sain, S., &amp; Schwartzman, A. (2018). Confidence
+regions for spatial excursion sets from repeated random field
+observations, with an application to climate. <em>Journal of the
+American Statistical Association</em>, <em>113</em>(523), 1327–1340. <a href="https://doi.org/10.1080/01621459.2017.1341838">https://doi.org/10.1080/01621459.2017.1341838</a>
+</div>
+<div id="ref-Telschow:2022" class="csl-entry">
+Telschow, F. J. E., &amp; Schwartzman, A. (2022). Simultaneous
+confidence bands for functional data using the gaussian kinematic
+formula. <em>Journal of Statistical Planning and Inference</em>,
+<em>216</em>, 70–94. <a href="https://doi.org/10.1016/j.jspi.2021.05.008">https://doi.org/10.1016/j.jspi.2021.05.008</a>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
